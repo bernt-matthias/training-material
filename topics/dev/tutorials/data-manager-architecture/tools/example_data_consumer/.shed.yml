@@ -1,0 +1,12 @@
+categories:
+- Data Managers
+description: Example tool consuming the example_data data table
+homepage_url: https://training.galaxyproject.org/training-material/topics/dev/tutorials/data-manager-architecture/tutorial.html
+long_description: |
+    Minimal example of a tool that reads from a data table populated by a
+    Data Manager. It declares the layout of the example_data table, making it
+    a client of the example Data Manager.
+name: example_data_consumer
+owner: devteam
+remote_repository_url: https://training.galaxyproject.org/training-material/topics/dev/tutorials/data-manager-architecture/tutorial.html
+type: unrestricted

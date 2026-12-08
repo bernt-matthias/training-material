@@ -1,0 +1,5 @@
+# example_data data table, populated by the example Data Manager (data_manager_example)
+# Columns (tab separated):
+#   value  unique identifier of the entry
+#   name   human readable name of the entry
+#   path   absolute path to the installed file on the Galaxy server

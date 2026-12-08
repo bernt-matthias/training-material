@@ -1,0 +1,11 @@
+{
+  "data_tables": {
+    "example_data": [
+      {
+        "value": "example1",
+        "name": "Example dataset",
+        "path": "data.txt"
+      }
+    ]
+  }
+}

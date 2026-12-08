@@ -1,0 +1,7 @@
+<tables>
+    <!-- Files installed by data_manager_example -->
+    <table name="example_data" comment_char="#">
+        <columns>value, name, path</columns>
+        <file path="tool-data/example_data.loc" />
+    </table>
+</tables>

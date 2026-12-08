@@ -1,0 +1,39 @@
+<tool id="example_data_manager" name="Example Data Manager" tool_type="manage_data" version="1.0.0" profile="23.0">
+    <description>installs a file into a data table</description>
+    <requirements>
+        <requirement type="package" version="3.12">python</requirement>
+    </requirements>
+    <command detect_errors="exit_code"><![CDATA[
+mkdir -p '${out_file.extra_files_path}' &&
+cp '${input_file}' '${out_file.extra_files_path}/data.txt' &&
+python '$__tool_directory__/example_data_manager.py'
+    --value '${value}'
+    --name '${name}'
+    --path 'data.txt'
+    --output '${out_file}'
+    ]]></command>
+    <inputs>
+        <param name="input_file" type="data" format="txt" label="File to install" help="This file will be copied to the managed data directory of the Galaxy server."/>
+        <param name="value" type="text" label="Identifier" help="Unique identifier of the entry in the data table (letters, digits, underscore, dot and dash only).">
+            <validator type="regex" message="Use letters, digits, underscore, dot or dash only">^[A-Za-z0-9_.-]+$</validator>
+        </param>
+        <param name="name" type="text" label="Display name" help="Human readable name of the entry in the data table.">
+            <validator type="empty_field"/>
+        </param>
+    </inputs>
+    <outputs>
+        <data name="out_file" format="data_manager_json" label="${tool.name} on ${on_string}"/>
+    </outputs>
+    <tests>
+        <test>
+            <param name="input_file" value="example.txt" ftype="txt"/>
+            <param name="value" value="example1"/>
+            <param name="name" value="Example dataset"/>
+            <output name="out_file" file="example_data_manager.json"/>
+        </test>
+    </tests>
+    <help><![CDATA[
+Copies the selected file into ``$GALAXY_DATA_MANAGER_DATA_PATH/example_data/<identifier>/``
+and adds a record to the ``example_data`` data table.
+    ]]></help>
+</tool>

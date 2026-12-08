@@ -1,0 +1,11 @@
+categories:
+- Data Managers
+description: Minimal example Data Manager
+homepage_url: https://training.galaxyproject.org/training-material/topics/dev/tutorials/data-manager-architecture/tutorial.html
+long_description: |
+    Minimal example Data Manager used to illustrate the anatomy of a
+    Data Manager (tool, data_manager_conf.xml, data tables and tests).
+name: data_manager_example
+owner: devteam
+remote_repository_url: https://training.galaxyproject.org/training-material/topics/dev/tutorials/data-manager-architecture/tutorial.html
+type: unrestricted

@@ -1,0 +1,63 @@
+<tool id="example_data_consumer" name="Example Data Table Consumer" version="1.0.0" profile="23.0">
+    <description>uses entries of the example_data data table</description>
+    <requirements>
+        <requirement type="package" version="3.12">python</requirement>
+    </requirements>
+    <command detect_errors="exit_code"><![CDATA[
+cp '${example_data_source.fields.path}' '${installed_file}' &&
+python '$__tool_directory__/example_data_consumer.py'
+    --value '${example_data_source.fields.value}'
+    --name '${example_data_source.fields.name}'
+    --path '${example_data_source.fields.path}'
+    --report '${report}'
+    ]]></command>
+    <inputs>
+        <param name="example_data_source" type="select" label="Installed example data"
+               help="Entries of this list are records of the example_data data table, i.e. data installed with the example Data Manager.">
+            <options from_data_table="example_data">
+                <filter type="sort_by" column="2"/>
+                <validator type="no_options" message="No data is installed in the example_data data table yet. Run the example Data Manager from the admin interface first."/>
+            </options>
+        </param>
+    </inputs>
+    <outputs>
+        <data name="installed_file" format="txt" label="${tool.name} on ${on_string}: file"/>
+        <data name="report" format="txt" label="${tool.name} on ${on_string}: data table record"/>
+    </outputs>
+    <tests>
+        <test>
+            <param name="example_data_source" value="consumer_demo"/>
+            <output name="installed_file" ftype="txt">
+                <assert_contents>
+                    <has_text text="consumer test example data table content"/>
+                </assert_contents>
+            </output>
+            <output name="report">
+                <assert_contents>
+                    <has_text text="value: consumer_demo"/>
+                    <has_text text="name: Consumer demo sequence"/>
+                    <has_text text="path: "/>
+                </assert_contents>
+            </output>
+        </test>
+        <test>
+            <param name="example_data_source" value="example1"/>
+            <output name="installed_file" ftype="txt">
+                <assert_contents>
+                    <has_text text="data manager test data"/>
+                </assert_contents>
+            </output>
+            <output name="report">
+                <assert_contents>
+                    <has_text text="value: example1"/>
+                    <has_text text="name: Example dataset"/>
+                    <has_text text="path: "/>
+                </assert_contents>
+            </output>
+        </test>
+    </tests>
+    <help><![CDATA[
+Reads a record of the ``example_data`` data table and returns the installed file
+together with the metadata of the data table record it was resolved from.
+    ]]></help>
+</tool>

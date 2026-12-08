@@ -1,0 +1,2 @@
+# Record used by the example_data_consumer tests: the path is relative to this folder
+consumer_demo	Consumer demo sequence	${__HERE__}/consumer_example.txt
