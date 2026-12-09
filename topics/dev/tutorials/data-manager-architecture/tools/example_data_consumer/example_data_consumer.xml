@@ -1,15 +1,10 @@
 <tool id="example_data_consumer" name="Example Data Table Consumer" version="1.0.0" profile="23.0">
     <description>uses entries of the example_data data table</description>
-    <requirements>
-        <requirement type="package" version="3.12">python</requirement>
-    </requirements>
     <command detect_errors="exit_code"><![CDATA[
-cp '${example_data_source.fields.path}' '${installed_file}' &&
-python '$__tool_directory__/example_data_consumer.py'
-    --value '${example_data_source.fields.value}'
-    --name '${example_data_source.fields.name}'
-    --path '${example_data_source.fields.path}'
-    --report '${report}'
+cat '${example_data_source.fields.path}' > '${out_file}' &&
+echo 'value: ${example_data_source.fields.value}' >> '${out_file}' &&
+echo 'name: ${example_data_source.fields.name}' >> '${out_file}' &&
+echo 'path: ${example_data_source.fields.path}' >> '${out_file}'
     ]]></command>
     <inputs>
         <param name="example_data_source" type="select" label="Installed example data"
@@ -21,19 +16,14 @@ python '$__tool_directory__/example_data_consumer.py'
         </param>
     </inputs>
     <outputs>
-        <data name="installed_file" format="txt" label="${tool.name} on ${on_string}: file"/>
-        <data name="report" format="txt" label="${tool.name} on ${on_string}: data table record"/>
+        <data name="out_file" format="txt" label="${tool.name} on ${on_string}"/>
     </outputs>
     <tests>
         <test>
             <param name="example_data_source" value="consumer_demo"/>
-            <output name="installed_file" ftype="txt">
+            <output name="out_file">
                 <assert_contents>
                     <has_text text="consumer test example data table content"/>
-                </assert_contents>
-            </output>
-            <output name="report">
-                <assert_contents>
                     <has_text text="value: consumer_demo"/>
                     <has_text text="name: Consumer demo sequence"/>
                     <has_text text="path: "/>
@@ -42,13 +32,9 @@ python '$__tool_directory__/example_data_consumer.py'
         </test>
         <test>
             <param name="example_data_source" value="example1"/>
-            <output name="installed_file" ftype="txt">
+            <output name="out_file">
                 <assert_contents>
                     <has_text text="data manager test data"/>
-                </assert_contents>
-            </output>
-            <output name="report">
-                <assert_contents>
                     <has_text text="value: example1"/>
                     <has_text text="name: Example dataset"/>
                     <has_text text="path: "/>
@@ -57,7 +43,7 @@ python '$__tool_directory__/example_data_consumer.py'
         </test>
     </tests>
     <help><![CDATA[
-Reads a record of the ``example_data`` data table and returns the installed file
-together with the metadata of the data table record it was resolved from.
+Reads a record of the ``example_data`` data table: the installed file is
+returned, followed by the entries of the data table record it was resolved from.
     ]]></help>
 </tool>
